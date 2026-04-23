@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HNBA Event Main - Policies</title>
+    <style>
+        /* --- CSS VARIABLES --- */
+        /* :root {
+            --hnba-orange: #FF6600;
+            --hnba-navy: #000080;
+            --hnba-gray: #545454;
+            --light-blue: #F0F8FF;
+            --border-gray: #E6E6E6;
+            --tick-green: #28a745;
+        } */
+
+        :root {
+            /* HNBA Official Colors from Style Guide */
+            --hnba-orange: #FF6600;
+            /* Primary accent, buttons, highlights */
+            --hnba-navy: #000080;
+            /* Primary color for headers, footer backgrounds */
+            --hnba-yellow: #F7931E;
+            /* Secondary accent */
+            --hnba-gold: #F8BF13;
+            /* Highlights, callouts */
+            --hnba-green: #5EB229;
+            /* Success messages */
+            --hnba-gray: #545454;
+            /* Secondary text, body text */
+
+            /* Legacy variables mapped to HNBA colors */
+            --cvent-blue: #FF6600;
+            /* Replaced with HNBA Orange */
+            --cvent-navy: #000080;
+            /* Replaced with HNBA Navy */
+            --cvent-orange: #F7931E;
+            /* Replaced with HNBA Yellow/Orange */
+            --bg-color: #FFFFFF;
+            --text-color: #545454;
+            /* HNBA Gray for body text */
+            --border-color: #E6E6E6;
+            --footer-bg: #000080;
+            /* HNBA Navy */
+            --footer-text: #94A3B8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Verdana', 'Arial', sans-serif;
+            background-color: #F9F9F9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- NAVBAR (TALL STYLE) - HNBA NAVY BACKGROUND --- */
+        .navbar {
+            background-color: var(--hnba-navy);
+            /* #000080 */
+            color: white;
+            padding: 25px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* Left side: logo container */
+        .nav-left {
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Logo image styling */
+        .conference-logo {
+            max-height: 80px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+            transition: filter 0.2s ease;
+        }
+
+        .conference-logo:hover {
+            filter: brightness(1.02);
+        }
+
+        /* Right side navigation */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-right a {
+            color: #E0E0E0;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-right a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Register Button - HNBA Orange */
+        .nav-btn {
+            background: var(--hnba-orange);
+            color: white !important;
+            padding: 10px 24px;
+            border-radius: 5px;
+            font-weight: 700;
+            text-decoration: none !important;
+            margin-left: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #E05C00;
+            text-decoration: none !important;
+        }
+
+
+        .btn-register {
+            background-color: var(--hnba-orange);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        /* --- ORANGE BANNER --- */
+        .banner {
+            background-color: var(--hnba-orange);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .banner h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .banner p {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        /* --- MAIN GRID LAYOUT --- */
+        .event-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            /* Left content wider */
+            gap: 40px;
+            margin-top: 40px;
+            margin-bottom: 60px;
+        }
+
+        /* Left Side: General Info */
+        .left-col h2 {
+            color: var(--hnba-navy);
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .left-col p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* Right Side: Blue Highlights Box (Green Ticks) */
+        .highlights-box {
+            background-color: var(--light-blue);
+            border: 1px solid #cce4ff;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .tick-icon {
+            color: var(--tick-green);
+            font-weight: bold;
+            font-size: 18px;
+            margin-right: 12px;
+            margin-top: 2px;
+        }
+
+        .highlight-text strong {
+            display: block;
+            color: var(--hnba-navy);
+            font-size: 15px;
+        }
+
+        .highlight-text span {
+            font-size: 13px;
+            color: #444;
+        }
+
+        /* --- CIRCLE TABS SECTION (Policies) --- */
+        .policies-section {
+            background: white;
+            padding: 40px 0;
+            border-top: 5px solid var(--hnba-navy);
+            margin-bottom: 60px;
+        }
+
+        .policies-title {
+            text-align: center;
+            color: var(--hnba-navy);
+            font-size: 28px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        /* Circular Tabs Container */
+        .tabs-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        /* The Circles */
+        .circle-tab {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            border: 2px solid #ddd;
+            color: var(--hnba-gray);
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 10px;
+        }
+
+        .circle-tab:hover {
+            border-color: var(--hnba-orange);
+            transform: translateY(-5px);
+            background-color: white;
+        }
+
+        .circle-tab.active {
+            background-color: var(--hnba-orange);
+            color: white;
+            border-color: var(--hnba-orange);
+            box-shadow: 0 8px 15px rgba(255, 102, 0, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Tab Content Area */
+        .tab-content-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            min-height: 300px;
+        }
+
+        .tab-pane {
+            display: none;
+            /* Hidden by default */
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-pane.active {
+            display: block;
+            /* Show if active */
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tab-pane h3 {
+            color: var(--hnba-navy);
+            border-bottom: 2px solid var(--hnba-orange);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .tab-pane p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .tab-pane a {
+            color: var(--hnba-orange);
+            text-decoration: underline;
+        }
+
+        /* --- FOOTER STYLES --- */
+        .footer {
+            background: var(--hnba-navy);
+            color: var(--footer-text);
+            padding: 60px 40px 30px;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .footer-section p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-section ul li a {
+            color: var(--footer-text);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .footer-icon {
+            width: 20px;
+            height: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .footer-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: var(--footer-text);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .footer-section ul li:hover .footer-icon svg {
+            stroke: var(--hnba-orange);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+            stroke: none;
+        }
+
+        .social-link:hover {
+            background: var(--hnba-orange);
+            transform: translateY(-3px);
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .newsletter-input::placeholder {
+            color: var(--footer-text);
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--hnba-orange);
+        }
+
+        .newsletter-btn {
+            padding: 10px 20px;
+            background: var(--hnba-orange);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .newsletter-btn:hover {
+            background: #E05C00;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .footer-bottom-links {
+            margin-top: 10px;
+        }
+
+        .footer-bottom-links a {
+            color: var(--footer-text);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom-links a:hover {
+            color: white;
+        }
+
+
+        @media(max-width: 450px) {
+            .navbar {
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+        }
+
+          /* --- RESPONSIVE STYLES --- */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 28px;
+                margin: 40px 0 30px;
+                padding-bottom: 15px;
+            }
+
+            .section-title::after {
+                width: 60px;
+                height: 2px;
+            }
+        }
+
+        @media(max-width: 900px) {
+            .card {
+                flex: 0 0 calc(33.333% - 17px);
+            }
+        }
+
+        @media(max-width: 650px) {
+            .card {
+                flex: 0 0 calc(50% - 10px);
+            }
+
+            .pagination {
+                gap: 8px;
+            }
+
+            .page-nav-btn {
+                padding: 8px 16px;
+            }
+
+            .page-indicator {
+                padding: 6px 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 24px;
+                margin: 30px 0 25px;
+                padding-bottom: 12px;
+            }
+
+            .section-title::after {
+                width: 50px;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .navbar {
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+
+            .card {
+                flex: 0 0 100%;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .pagination {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <!-- LEFT SIDE: LOGO image instead of "NALP 2026 CONFERENCE" text -->
+        <div class="nav-left">
+            <!-- <img src="logo.jpeg" alt="NALP 2026 Conference Logo" class="conference-logo" onerror="this.onerror=null; this.alt='Logo missing'; this.style.opacity='0.7';"> -->
+            <img src="logos.png" alt="NALP 2026 Conference Logo" class="conference-logo"
+                onerror="this.onerror=null; this.alt='Logo missing'; this.style.opacity='0.7';">
+        </div>
+        <!-- RIGHT SIDE: navigation links exactly as provided, including active "Speakers" underline -->
+        <div class="nav-right">
+            <a href="#">Summary</a>
+            <a href="#">Agenda</a>
+            <a href="#" style="color: white; text-decoration: underline;">Speakers</a>
+            <a href="#">Attendees</a>
+            <a href="#" class="nav-btn">Register Now</a>
+        </div>
+    </div>
+
+    <!-- ORANGE BANNER -->
+    <div class="banner">
+        <div class="container">
+            <h1>The Top Event For Legal Professionals & Leaders</h1>
+            <p>HNBA/VIA Corporate Counsel Conference 2026 | Las Vegas</p>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT GRID -->
+    <div class="container event-grid">
+
+        <!-- LEFT: Details -->
+        <div class="left-col">
+            <h2>Event Overview</h2>
+            <p>
+                Join the Hispanic National Bar Association for the premier Corporate Counsel Conference.
+                This event brings together the brightest minds in the legal profession for networking,
+                career development, and cutting-edge CLE sessions.
+            </p>
+            <p>
+                Don't miss the opportunity to hear from top policy leaders and celebrate excellence in the legal field.
+            </p>
+
+            <div style="margin-top: 30px; padding: 20px; background: #fff; border-left: 4px solid var(--hnba-orange);">
+                <strong>Location:</strong> Caesars Forum & Conference Center, Las Vegas<br>
+                <strong>Dates:</strong> April 14-17, 2026
+            </div>
+        </div>
+
+        <!-- RIGHT: Blue Highlights Box (Green Ticks) -->
+        <div class="highlights-box">
+            <div class="highlight-item">
+                <div class="tick-icon">✓</div>
+                <div class="highlight-text">
+                    <strong>Inspiring Keynotes</strong>
+                    <span>Hear from top legal minds & policy leaders</span>
+                </div>
+            </div>
+
+            <div class="highlight-item">
+                <div class="tick-icon">✓</div>
+                <div class="highlight-text">
+                    <strong>CLE Sessions</strong>
+                    <span>Stay ahead with cutting-edge legal education</span>
+                </div>
+            </div>
+
+            <div class="highlight-item">
+                <div class="tick-icon">✓</div>
+                <div class="highlight-text">
+                    <strong>Networking & Career</strong>
+                    <span>Expand your professional circle</span>
+                </div>
+            </div>
+
+            <div class="highlight-item">
+                <div class="tick-icon">✓</div>
+                <div class="highlight-text">
+                    <strong>Special Events & Awards</strong>
+                    <span>Celebrate excellence in the legal field</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- POLICIES SECTION WITH CIRCLE TABS -->
+    <div class="policies-section">
+        <div class="container">
+            <h2 class="policies-title">Policies and Code of Conduct</h2>
+
+            <!-- CIRCLE TABS -->
+            <div class="tabs-container">
+                <div class="circle-tab active" onclick="openTab(event, 'registration')">
+                    Registration
+                </div>
+                <div class="circle-tab" onclick="openTab(event, 'refund')">
+                    Refund
+                </div>
+                <div class="circle-tab" onclick="openTab(event, 'substitution')">
+                    Substitution
+                </div>
+                <div class="circle-tab" onclick="openTab(event, 'privacy')">
+                    Privacy
+                </div>
+                <div class="circle-tab" onclick="openTab(event, 'covid')">
+                    COVID-19
+                </div>
+                <div class="circle-tab" onclick="openTab(event, 'harassment')">
+                    Code of Conduct
+                </div>
+            </div>
+
+            <!-- TAB CONTENT -->
+            <div class="tab-content-container">
+
+                <!-- REGISTRATION -->
+                <div id="registration" class="tab-pane active">
+                    <h3>REGISTRATION POLICY</h3>
+                    <p>Please note that you are not considered registered until registration payment is received.
+                        Payment must be sent no later than 2 weeks from submitting this registration. If we do not
+                        receive payment in 2 weeks, your registration will be removed, and you will no longer be
+                        considered as “registered” at that specific rate.</p>
+                </div>
+
+                <!-- REFUND -->
+                <div id="refund" class="tab-pane">
+                    <h3>REFUND POLICY</h3>
+                    <p>If you are unable to attend CCC2026, you must cancel your registration no later than 11:59 pm ET
+                        on Saturday, February 28, 2026. All cancellations must be submitted in writing to our
+                        Administrative Assistant, at admin@hnba.com.</p>
+                    <p>Cancellations received on, or before deadline above will be reimbursed fully minus a $95
+                        administrative fee. Cancellations received after Saturday, February 28, 2026, will not be
+                        eligible for a refund.</p>
+                    <p>Failure to attend CCC2026 shall not entitle you to receive any refund or credit. Your notice of
+                        cancellation of registration does not otherwise affect or alter your hotel and travel
+                        arrangements, and you remain solely responsible for costs of your hotel and travel reservations,
+                        including applicable cancellation charges.</p>
+                </div>
+
+                <!-- SUBSTITUTION -->
+                <div id="substitution" class="tab-pane">
+                    <h3>SUBSTITUTION POLICY</h3>
+                    <p>All substitutions must be submitted in writing to Carla Martin, HNBA Director of Programs, at
+                        admin@hnba.com</p>
+                </div>
+
+                <!-- PRIVACY -->
+                <div id="privacy" class="tab-pane">
+                    <h3>PRIVACY POLICY</h3>
+                    <p>HNBA/VIA is committed to safeguarding your non-public personal information (“Personal
+                        Information”). The Personal Information you disclose on this registration form will be kept
+                        confidential and will only be used by HNBA/VIA to provide you with relevant information on our
+                        products and services, unless you consent otherwise.</p>
+                </div>
+
+                <!-- COVID -->
+                <div id="covid" class="tab-pane">
+                    <h3>COVID-19 POLICY</h3>
+                    <p>Attendance at in-person Corporate Counsel Conference 2026 (CCC2026) shall be at your own risk.
+                        All attendees understand that vaccination against the COVID-19 virus will be left to individual
+                        attendees. HNBA/VIA makes no representations or warranties with respect to vaccination status of
+                        those in attendance.</p>
+                    <p>HNBA/VIA will use best efforts to comply with all applicable rules and regulations. Please refer
+                        to HNBA/VIA COVID-19 Participation Policy & Waiver here.</p>
+                </div>
+
+                <!-- HARASSMENT -->
+                <div id="harassment" class="tab-pane">
+                    <h3>HNBA/VIA ANTI-HARASSMENT POLICY AND CODE OF CONDUCT</h3>
+                    <p>The Hispanic National Bar Association (HNBA) is a nonprofit, nonpartisan, national organization
+                        that values fairness, equality, respect for law, and high standards of integrity, honor, and
+                        professional courtesy among its members and within the legal community.</p>
+                    <p>The HNBA VIA (“Vision in Action”) Fund is HNBA’s 503(c)(3) charitable and programmatic arm. The
+                        HNBA/VIA joint enterprise strives to create a professional environment for all, and to build a
+                        community free of harassment and discrimination.</p>
+                    <p>HNBA/VIA seeks to have its members, volunteers, guests, and employees treat all individuals with
+                        dignity by upholding values of fairness, equality, and respect for rights of others. These
+                        values are expressed in the way HNBA/VIA members, volunteers, guests, and employees conduct
+                        themselves.</p>
+                    <p><a href="#">Click here to read HNBA/VIA’s Anti-Harassment Policy and Code of Conduct in its
+                            entirety.</a></p>
+                    <p>To access Inappropriate Conduct Complaint Form, please <a href="#">click here</a>.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- PROFESSIONAL FOOTER WITH SVG ICONS -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- About Section -->
+                <div class="footer-section">
+                    <h3>About NALP 2026</h3>
+                    <p>The premier event for legal talent professionals, bringing together industry leaders, innovators,
+                        and practitioners for four days of learning, networking, and growth.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                <rect x="2" y="9" width="4" height="12" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li>
+                            <span class="footer-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg>
+                            </span>
+                            <a href="#">Home</a>
+                        </li>
+                        <li>
+                            <span class="footer-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg>
+                            </span>
+                            <a href="#">Agenda</a>
+                        </li>
+                        <li>
+                            <span class="footer-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg>
+                            </span>
+                            <a href="#">Speakers</a>
+                        </li>
+                        <li>
+                            <span class="footer-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg>
+                            </span>
+                            <a href="#">Attendees</a>
+                        </li>
+                        <li>
+                            <span class="footer-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg>
+                            </span>
+                            <a href="#">Venue Information</a>
+                        </li>
+                        <li>
+                            <span class="footer-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg>
+                            </span>
+                            <a href="#">FAQs</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>
+                            <span class="footer-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                                    <path d="m22 7-10 7L2 7" />
+                                </svg>
+                            </span>
+                            <a href="mailto:info@nalp2026.com">info@nalp2026.com</a>
+                        </li>
+                        <li>
+                            <span class="footer-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.574 2.81.7A2 2 0 0 1 22 16.92z" />
+                                </svg>
+                            </span>
+                            <a href="tel:+1234567890">+1 (234) 567-890</a>
+                        </li>
+                        <li>
+                            <span class="footer-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                    <circle cx="12" cy="10" r="3" />
+                                </svg>
+                            </span>
+                            <span>1111 N Ocean Dr, Hollywood, FL 33019</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="footer-section">
+                    <h3>Stay Updated</h3>
+                    <p>Subscribe to our newsletter for the latest updates and announcements.</p>
+                    <form class="newsletter-form"
+                        onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                        <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                        <button type="submit" class="newsletter-btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 NALP Annual Education Conference. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                    <a href="#">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for Circular Tabs
+        function openTab(evt, tabName) {
+            // 1. Get all elements with class="tab-pane" and hide them
+            var tabContent = document.getElementsByClassName("tab-pane");
+            for (var i = 0; i < tabContent.length; i++) {
+                tabContent[i].style.display = "none";
+                tabContent[i].classList.remove("active");
+            }
+
+            // 2. Get all elements with class="circle-tab" and remove the class "active"
+            var tabLinks = document.getElementsByClassName("circle-tab");
+            for (var i = 0; i < tabLinks.length; i++) {
+                tabLinks[i].className = tabLinks[i].className.replace(" active", "");
+            }
+
+            // 3. Show the current tab, and add an "active" class to the button that opened the tab
+            document.getElementById(tabName).style.display = "block";
+            // Use setTimeout to trigger animation
+            setTimeout(() => {
+                document.getElementById(tabName).classList.add("active");
+            }, 10);
+
+            evt.currentTarget.className += " active";
+        }
+    </script>
+
+</body>
+
+</html>
